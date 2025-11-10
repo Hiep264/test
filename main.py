@@ -1,0 +1,12 @@
+from fastapi import FastAPI
+import langchain
+
+app = FastAPI()
+
+@app.get("/")
+def home():
+    return {"message": "Docker + FastAPI + uv + langchain 1.0.3 on Render!"}
+
+@app.get("/version")
+def version():
+    return {"langchain": langchain.__version__}  # → "1.0.3"
